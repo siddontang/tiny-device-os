@@ -10,11 +10,18 @@ Set the badge's Cloud host when using a different deployment.
 | Speech recognition | MLX, local | OpenAI `gpt-transcribe` |
 | Speech | MLX (Kokoro), local | OpenAI `gpt-4o-mini-tts`, voice `fable` |
 | Admin page | `http://127.0.0.1:8765/`, this Mac only | `https://tiny-device-os.vercel.app/?token=...` once, then a cookie |
-| Files Jarvis writes | the repo | `/tmp/jarvis` in the container: gone on a restart or deploy |
+| Files Jarvis writes | the repo | `/tmp/jarvis` in the container: gone on a restart or deploy, unless kept on TiDB Cloud Filesystem (below) |
 | Logs | `logs/`, the newest 40 MB | Vercel's runtime logs (and `/tmp/jarvis/logs`) |
 
 A restart clears standing instructions, permissions and program history. The badge keeps its own
 program and libraries. Anyone can register automatically and incur API charges.
+
+## Keeping files across restarts
+
+With `TI_FS_TOKEN` and `TI_REGION_CODE` (and optionally `JARVIS_FS_ROOT`, default `/tiny-device-os/jarvis/`)
+in the environment, `deploy/fs_sync.py` restores Jarvis's files from TiDB Cloud Filesystem before it starts
+and keeps uploading them: standing instructions, permissions, pairings, the badge's program and face styles
+survive a restart or a deploy. See [FORK.md](../../FORK.md).
 
 ## Durable badge registration
 

@@ -7,8 +7,9 @@
 Both need VERCEL_TOKEN, VERCEL_PROJECT_ID and VERCEL_TEAM_ID in the environment (a token from vercel.com/account/settings/tokens, e.g. in
 ~/.zprofile like JARVIS_LLM_API_KEY). --secrets copies from this computer to the project, without printing
 them: JARVIS_LLM_API_KEY (the cloud models: chat, speech recognition and speech), JARVIS_DEVICES (the
-badge's pairing, from devices.json: no new pairing needed) and JARVIS_ADMIN_TOKEN (new; printed once: open
-your deployment's /?token=<it> URL to sign in to the admin page). Run it again after pairing a
+badge's pairing, from devices.json: no new pairing needed), JARVIS_ADMIN_TOKEN (new; printed once: open
+your deployment's /?token=<it> URL to sign in to the admin page) and, when set here, TI_FS_TOKEN,
+TI_REGION_CODE and JARVIS_FS_ROOT (files kept on TiDB Cloud Filesystem). Run it again after pairing a
 new badge, then deploy.
 
 What is sent: requirements.txt, server/jarvis, abi/kernel.toml, badge_scripts/lib,
@@ -124,6 +125,9 @@ def set_secrets(token):
     env = [{"key": "JARVIS_LLM_API_KEY", "value": llm}, {"key": "JARVIS_ADMIN_TOKEN", "value": admin}]
     if badges:
         env.append({"key": "JARVIS_DEVICES", "value": json.dumps(badges)})
+    for key in ("TI_FS_TOKEN", "TI_REGION_CODE", "JARVIS_FS_ROOT"):     # keeping files: deploy/fs_sync.py
+        if os.environ.get(key):
+            env.append({"key": key, "value": os.environ[key]})
     for e in env:
         e.update(type="sensitive", target=["production"])
     call("POST", f"/v10/projects/{PROJECT}/env?teamId={TEAM}&upsert=true", token, env)

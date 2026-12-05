@@ -10,3 +10,4 @@
 !badge_scripts/lib/*.lua
 !deploy/vercel/start.sh
 !deploy/vercel/cloud.toml
+!deploy/fs_sync.py
