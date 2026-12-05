@@ -13,7 +13,7 @@ styles: everything in the directory except logs/, config.toml (made at each star
 (the public libraries, which come from the image so that a deployment updates them) and temporary files.
 
 Environment (without TI_FS_TOKEN the command just runs, as upstream):
-    TI_FS_TOKEN      a filesystem token; a scoped one limited to the folder is enough (read, list, write, delete)
+    TI_FS_TOKEN      a filesystem token (a scoped one needs read, list, write and delete on the folder)
     TI_REGION_CODE   e.g. aws-us-east-1 (the filesystem's region), or TI_FS_URL for the full base URL
     JARVIS_FS_ROOT   the remote folder, default /tiny-device-os/jarvis/
     JARVIS_FS_EVERY  seconds between uploads, default 3

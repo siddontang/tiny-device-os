@@ -17,12 +17,12 @@ register with this fork's cloud (and upstream's firmware to use upstream's).
 `deploy/fs_sync.py` restores the folder into `/tmp/jarvis` before Jarvis starts, uploads changes every few
 seconds and once more on shutdown. It keeps standing instructions, permissions, pairings, the badge's program and
 history, and face styles; not logs, `config.toml` or the public Lua libraries (those come from the image).
-Without `TI_FS_TOKEN` the container behaves exactly as upstream. Use a token scoped to the folder:
+Without `TI_FS_TOKEN` the container behaves exactly as upstream.
 
-    ti fs generate-file-system-scoped-token --allow "/tiny-device-os/:read,list,write,delete" --ttl 31536000s
-
-It expires after a year: make a new one and update `TI_FS_TOKEN` on Vercel before then (the deployment logs
-`restore failed ... HTTP 401` when it has expired, and keeps running without keeping files).
+`TI_FS_TOKEN` is currently the filesystem's owner token: scoped tokens (`ti fs generate-file-system-scoped-token
+--allow "/tiny-device-os/:read,list,write,delete"`) last at most 7 days, too short for a deployment nobody
+redeploys. If the token is revoked or expires, the deployment logs `restore failed ... HTTP 401` and keeps
+running without keeping files; put a new token in the Vercel environment and redeploy.
 
 ## Deploying
 
