@@ -12,6 +12,7 @@ $PY tests/test_cloud_pins.py
 $PY tests/test_cloud.py
 $PY tests/test_script_sync.py
 $PY tests/test_release_inputs.py
+$PY tests/test_fs_sync.py | tail -1
 $PY -m unittest tests.test_text
 $PY -m unittest tests.test_turn_ack tests.test_clarification
 $PY tests/test_e2e.py | tail -1

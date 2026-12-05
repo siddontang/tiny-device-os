@@ -308,7 +308,7 @@ def main():
     device.add_argument("--badge", help="Badge MAC or suffix, e.g. A1:B2; survives port changes")
     target = ap.add_mutually_exclusive_group()
     target.add_argument("--jarvis", help="Local Jarvis host:port (default 127.0.0.1 and config.toml's server port)")
-    target.add_argument("--cloud", nargs='?', const='tiny-device-os.vercel.app', metavar='HOST',
+    target.add_argument("--cloud", nargs='?', const='siddon-jarvis.vercel.app', metavar='HOST',
                         help="Use Mac internet for Cloud; badge verifies TLS end to end")
     a = ap.parse_args()
     if a.badge:

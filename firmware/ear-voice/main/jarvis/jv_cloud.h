@@ -5,6 +5,7 @@
 #include "mbedtls/ecp.h"
 #include "mbedtls/platform_util.h"
 #include "esp_random.h"
+#include "cloud_host.h"
 
 static int cloud_rng(void *ctx, unsigned char *out, size_t n)
 {
@@ -53,7 +54,7 @@ static bool cloud_point(const char *key, const char *peer, unsigned char point[6
 
 static bool cloud_hello(jv_client_t *c, cJSON *hello)
 {
-    if (!c->ws.tls || strcmp(c->host, "tiny-device-os.vercel.app")) return false;
+    if (!c->ws.tls || strcmp(c->host, JARVIS_CLOUD_HOST)) return false;
     unsigned char point[65];
     if (!cloud_point(c->key, NULL, point)) return false;
     char pub[131], id[144], pin[65];

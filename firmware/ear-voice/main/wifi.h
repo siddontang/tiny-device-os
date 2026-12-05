@@ -10,8 +10,10 @@
 #include <stdbool.h>
 #include <stddef.h>
 
+#include "cloud_host.h"
+
 #define WIFI_NETS 5
-#define WIFI_JARVIS_DEFAULT "tiny-device-os.vercel.app"   /* the cloud Jarvis (wss://), until the page says another */
+#define WIFI_JARVIS_DEFAULT JARVIS_CLOUD_HOST   /* the cloud Jarvis (wss://), until the page says another */
 #define WIFI_SETUP_MS (10 * 60 * 1000)
 
 bool wifi_ready(void);                              /* station has a usable IPv4 address */
