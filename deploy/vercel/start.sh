@@ -4,6 +4,11 @@
 # With TI_FS_TOKEN set, deploy/fs_sync.py first restores the kept files from TiDB Cloud Filesystem and
 # keeps uploading them, so a restart or a new deployment loses nothing (without it: as before).
 set -e
+# The clock Jarvis speaks and schedules in (Vercel reserves TZ itself): an IANA name or a POSIX rule.
+if [ -n "$JARVIS_TZ" ]; then
+    export TZ="$JARVIS_TZ"
+    case "$TZ" in */*) [ -f "/usr/share/zoneinfo/$TZ" ] || echo "start.sh: no zoneinfo for $TZ: the clock stays UTC" >&2 ;; esac
+fi
 S=/tmp/jarvis
 mkdir -p "$S/logs"
 [ -d "$S/badge_scripts" ] || cp -r /app/badge_scripts "$S/badge_scripts"

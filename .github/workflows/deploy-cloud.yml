@@ -1,0 +1,32 @@
+# This fork's cloud Jarvis (FORK.md): a push to main checks the server pieces this fork changed, then deploys
+# the server to its Vercel project with deploy/vercel/deploy.py (the Vercel GitHub app is not needed).
+name: Deploy cloud Jarvis
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-cloud
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'siddontang/tiny-device-os'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Test
+        run: |
+          python tests/test_fs_sync.py
+          python tests/test_cloud.py
+          python tests/test_cloud_pins.py
+          python tests/test_release_inputs.py
+      - name: Deploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: python deploy/vercel/deploy.py

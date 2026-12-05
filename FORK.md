@@ -27,7 +27,10 @@ running without keeping files; put a new token in the Vercel environment and red
 ## Deploying
 
 Vercel environment (Production): `JARVIS_LLM_API_KEY`, `JARVIS_ADMIN_TOKEN`, `JARVIS_BADGE_PINS`,
-`TI_FS_TOKEN`, `TI_REGION_CODE`, `JARVIS_FS_ROOT`. A push to `main` deploys (or `deploy/vercel/deploy.py`).
+`TI_FS_TOKEN`, `TI_REGION_CODE`, `JARVIS_FS_ROOT`, `JARVIS_TZ` (the clock for reminders and "what time is it";
+Vercel reserves `TZ`). A push to `main` runs `.github/workflows/deploy-cloud.yml`: the fork's server tests, then
+`deploy/vercel/deploy.py` with the repository secrets `VERCEL_TOKEN`, `VERCEL_TEAM_ID`, `VERCEL_PROJECT_ID`.
+From a Mac: the same three in the environment, then `python3 deploy/vercel/deploy.py`.
 
 ## Updating from upstream
 
